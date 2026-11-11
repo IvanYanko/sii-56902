@@ -14,9 +14,15 @@
 
 #include "Esfera.h"
 #include "Raqueta.h"
-
+struct puntuacion
+{
+int jugador;
+int puntos;
+};
 class CMundo  
 {
+private:
+int Tuberia; //Descriptor asociado a la tuberia del logger
 public:
 	void Init();
 	CMundo();
@@ -33,9 +39,12 @@ public:
 	Plano fondo_dcho;
 	Raqueta jugador1;
 	Raqueta jugador2;
+int fd_FIFO;
+puntuacion p;
 
 	int puntos1;
 	int puntos2;
+	
 };
 
 #endif // !defined(AFX_MUNDO_H__9510340A_3D75_485F_93DC_302A43B8039A__INCLUDED_)

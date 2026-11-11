@@ -9,6 +9,11 @@
 #include <stdio.h>
 #include <string.h>
 #include <math.h>
+#include <sys/types.h>
+#include <sys/stat.h>
+#include <fcntl.h>
+#include <unistd.h>
+
 
 //////////////////////////////////////////////////////////////////////
 // Construction/Destruction
@@ -21,7 +26,7 @@ CMundo::CMundo()
 
 CMundo::~CMundo()
 {
-
+close (fd_FIFO);
 }
 
 void CMundo::InitGL()
@@ -135,6 +140,14 @@ void CMundo::OnTimer(int value)
 		esfera.velocidad.x=2+2*rand()/(float)RAND_MAX;
 		esfera.velocidad.y=2+2*rand()/(float)RAND_MAX;
 		puntos2++;
+		
+		p.jugador=2;
+		p.puntos=puntos2;
+		write(fd_FIFO,&p,sizeof(puntuacion));
+		if(puntos2>=3||puntos1>=3)
+		{
+		exit(0);
+		}
 	}
 
 	if(fondo_dcho.Rebota(esfera))
@@ -144,6 +157,14 @@ void CMundo::OnTimer(int value)
 		esfera.velocidad.x=-2-2*rand()/(float)RAND_MAX;
 		esfera.velocidad.y=-2-2*rand()/(float)RAND_MAX;
 		puntos1++;
+		
+		p.jugador=1;
+		p.puntos=puntos1;
+		write(fd_FIFO,&p,sizeof(puntuacion));
+		if(puntos2>=3||puntos1>=3)
+		{
+		exit(0);
+		}
 	}
 
 }
@@ -192,4 +213,12 @@ void CMundo::Init()
 	jugador2.g=0;
 	jugador2.x1=6;jugador2.y1=-1;
 	jugador2.x2=6;jugador2.y2=1;
-}
+
+ /* Abrir el FIFO */
+    if ((fd_FIFO=open("FIFO",O_WRONLY))<0)
+    {
+        perror("No puede abrirse el FIFO");
+  
+        }
+        }
+        
