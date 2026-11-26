@@ -14,6 +14,7 @@
 
 #include "Esfera.h"
 #include "Raqueta.h"
+#include "DatosMemCompartida.h"
 struct puntuacion
 {
 int jugador;
@@ -41,6 +42,7 @@ public:
 	Raqueta jugador2;
 int fd_FIFO;
 puntuacion p;
+DatosMemCompartida *datos_bot;
 
 	int puntos1;
 	int puntos2;

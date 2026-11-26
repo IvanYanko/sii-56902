@@ -13,6 +13,7 @@
 #include <sys/stat.h>
 #include <fcntl.h>
 #include <unistd.h>
+#include <sys/mman.h>
 
 
 //////////////////////////////////////////////////////////////////////
@@ -148,7 +149,8 @@ void CMundo::OnTimer(int value)
 		{
 		exit(0);
 		}
-	}
+		}
+		
 
 	if(fondo_dcho.Rebota(esfera))
 	{
@@ -165,7 +167,18 @@ void CMundo::OnTimer(int value)
 		{
 		exit(0);
 		}
+		
 	}
+	datos_bot->esfera=esfera;
+		datos_bot->raqueta1=jugador1;
+		if(datos_bot->accion==1)
+		{
+		CMundo::OnKeyboardDown('w',0,0);
+		}
+		if(datos_bot->accion==-1)
+		{
+		CMundo::OnKeyboardDown('s',0,0);
+		}
 
 }
 
@@ -220,5 +233,24 @@ void CMundo::Init()
         perror("No puede abrirse el FIFO");
   
         }
+        
+        char *direccion;
+        int fd_bot;
+        fd_bot=open("MemCompartida",O_RDWR|O_CREAT|O_TRUNC,0600);
+        if (fd_bot==-1)
+        {
+        perror("Error en abrir el archivo");
+        }
+        ftruncate(fd_bot,sizeof(DatosMemCompartida));
+        
+        direccion=(char*)mmap(NULL,sizeof(DatosMemCompartida),PROT_READ|PROT_WRITE,MAP_SHARED,fd_bot,0);
+        if (direccion==MAP_FAILED)
+        {
+        perror("Error en la proyeccion");
+        }
+        close(fd_bot);
+        datos_bot=(DatosMemCompartida*)direccion;
+        
+        
         }
         
